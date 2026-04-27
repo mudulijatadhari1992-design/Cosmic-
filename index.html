@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise For You! ✨</title>
+    <style>
+        body {
+            background: radial-gradient(circle, #1a1a2e, #16213e, #0f3460);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        #emoji-container {
+            position: fixed;
+            top: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .falling-emoji {
+            position: absolute;
+            font-size: 2rem;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        #main-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            z-index: 10;
+            max-width: 85%;
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.3);
+        }
+
+        #dynamic-text {
+            font-size: 1.5rem;
+            min-height: 80px;
+            margin: 20px 0;
+            font-weight: bold;
+            text-shadow: 0 0 10px #ff007f;
+        }
+
+        .status-bar {
+            width: 100%;
+            height: 8px;
+            background: #444;
+            border-radius: 4px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        #progress {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff007f, #00f2ff);
+            transition: width 0.5s;
+        }
+
+        .big-emoji { font-size: 4rem; display: block; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <div id="emoji-container"></div>
+
+    <div id="main-card">
+        <span class="big-emoji" id="icon-display">✨</span>
+        <div id="dynamic-text">Preparing the Magic...</div>
+        <div class="status-bar"><div id="progress"></div></div>
+        <p id="timer" style="font-size: 0.8rem; margin-top: 10px; color: #00f2ff;">Loading Joy...</p>
+    </div>
+
+    <script>
+        const emojiContainer = document.getElementById('emoji-container');
+        const dynamicText = document.getElementById('dynamic-text');
+        const iconDisplay = document.getElementById('icon-display');
+        const progress = document.getElementById('progress');
+        const timerDisplay = document.getElementById('timer');
+
+        const emojis = ['🎈', '🎂', '🍕', '🍭', '🪐', '🧬', '🧸', '🍦', '🔬', '🏛️', '🔥', '💖', '🎁', '🚀', '🐱', '🦋'];
+        
+        const sequences = [
+            { t: "Starting the Friendship Engine... 🚀", i: "⚙️" },
+            { t: "Scanning for Universe's Smartest Human... 🔍", i: "🧠" },
+            { t: "Found You! Accuracy: 100.99% ✅", i: "✨" },
+            { t: "Science Fact: You are Made of Stars! ⭐", i: "🧪" },
+            { t: "Philosophy Check: Marcus Aurelius would be proud of you! 🏛️", i: "📜" },
+            { t: "Injecting Extra Dose of Happiness... 💉", i: "🌈" },
+            { t: "Wait, detected a high level of 'Nautanki'... 😂", i: "🤡" },
+            { t: "Calculating your Birthday Gift... 🎁", i: "💰" },
+            { t: "Status: Best Friend in the Multi-verse! 🌌", i: "👑" },
+            { t: "Stoicism Patch: Today, only smiles allowed! 😊", i: "🛡️" },
+            { t: "Generating 1 Million Virtual Hugs... 🤗", i: "💖" },
+            { t: "Did you know? Even Atoms celebrate today! ⚛️", i: "🎈" },
+            { t: "Warning: Cuteness Overload Imminent! 🧸", i: "⚠️" },
+            { t: "Loading your Future Success... [########] 100%", i: "🚀" },
+            { t: "Final Surprise approaching... Hold your breath! 🌬️", i: "🎊" }
+        ];
+
+        // 1. Emoji Rain Function
+        function spawnEmoji() {
+            const e = document.createElement('div');
+            e.className = 'falling-emoji';
+            e.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            e.style.left = Math.random() * 100 + 'vw';
+            e.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            emojiContainer.appendChild(e);
+            setTimeout(() => e.remove(), 5000);
+        }
+
+        setInterval(spawnEmoji, 300);
+
+        // 2. 5 Minute Content Loop
+        let step = 0;
+        let totalTime = 300; // 5 minutes in seconds
+        let elapsed = 0;
+
+        function updateContent() {
+            if (elapsed < totalTime) {
+                const current = sequences[step % sequences.length];
+                dynamicText.innerText = current.t;
+                iconDisplay.innerText = current.i;
+                
+                step++;
+                elapsed += 10; 
+                
+                // Progress bar update
+                const percent = (elapsed / totalTime) * 100;
+                progress.style.width = percent + '%';
+                
+                let mins = Math.floor(elapsed / 60);
+                let secs = elapsed % 60;
+                timerDisplay.innerText = `Party Progress: ${mins}:${secs < 10 ? '0' : ''}${secs} / 5:00`;
+                
+                setTimeout(updateContent, 10000); // 10 seconds per slide
+            } else {
+                dynamicText.innerHTML = "🎂 HAPPIEST BIRTHDAY! 🎂<br><span style='font-size:1rem;'>Mission Successful. You are Awesome!</span>";
+                iconDisplay.innerText = "🥳";
+                progress.style.background = "#00ff00";
+            }
+        }
+
+        updateContent();
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise For You! ✨</title>
+    <style>
+        body {
+            background: radial-gradient(circle, #1a1a2e, #16213e, #0f3460);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        #emoji-container {
+            position: fixed;
+            top: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .falling-emoji {
+            position: absolute;
+            font-size: 2rem;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        #main-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            z-index: 10;
+            max-width: 85%;
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.3);
+        }
+
+        #dynamic-text {
+            font-size: 1.5rem;
+            min-height: 80px;
+            margin: 20px 0;
+            font-weight: bold;
+            text-shadow: 0 0 10px #ff007f;
+        }
+
+        .status-bar {
+            width: 100%;
+            height: 8px;
+            background: #444;
+            border-radius: 4px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        #progress {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff007f, #00f2ff);
+            transition: width 0.5s;
+        }
+
+        .big-emoji { font-size: 4rem; display: block; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <div id="emoji-container"></div>
+
+    <div id="main-card">
+        <span class="big-emoji" id="icon-display">✨</span>
+        <div id="dynamic-text">Preparing the Magic...</div>
+        <div class="status-bar"><div id="progress"></div></div>
+        <p id="timer" style="font-size: 0.8rem; margin-top: 10px; color: #00f2ff;">Loading Joy...</p>
+    </div>
+
+    <script>
+        const emojiContainer = document.getElementById('emoji-container');
+        const dynamicText = document.getElementById('dynamic-text');
+        const iconDisplay = document.getElementById('icon-display');
+        const progress = document.getElementById('progress');
+        const timerDisplay = document.getElementById('timer');
+
+        const emojis = ['🎈', '🎂', '🍕', '🍭', '🪐', '🧬', '🧸', '🍦', '🔬', '🏛️', '🔥', '💖', '🎁', '🚀', '🐱', '🦋'];
+        
+        const sequences = [
+            { t: "Starting the Friendship Engine... 🚀", i: "⚙️" },
+            { t: "Scanning for Universe's Smartest Human... 🔍", i: "🧠" },
+            { t: "Found You! Accuracy: 100.99% ✅", i: "✨" },
+            { t: "Science Fact: You are Made of Stars! ⭐", i: "🧪" },
+            { t: "Philosophy Check: Marcus Aurelius would be proud of you! 🏛️", i: "📜" },
+            { t: "Injecting Extra Dose of Happiness... 💉", i: "🌈" },
+            { t: "Wait, detected a high level of 'Nautanki'... 😂", i: "🤡" },
+            { t: "Calculating your Birthday Gift... 🎁", i: "💰" },
+            { t: "Status: Best Friend in the Multi-verse! 🌌", i: "👑" },
+            { t: "Stoicism Patch: Today, only smiles allowed! 😊", i: "🛡️" },
+            { t: "Generating 1 Million Virtual Hugs... 🤗", i: "💖" },
+            { t: "Did you know? Even Atoms celebrate today! ⚛️", i: "🎈" },
+            { t: "Warning: Cuteness Overload Imminent! 🧸", i: "⚠️" },
+            { t: "Loading your Future Success... [########] 100%", i: "🚀" },
+            { t: "Final Surprise approaching... Hold your breath! 🌬️", i: "🎊" }
+        ];
+
+        // 1. Emoji Rain Function
+        function spawnEmoji() {
+            const e = document.createElement('div');
+            e.className = 'falling-emoji';
+            e.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            e.style.left = Math.random() * 100 + 'vw';
+            e.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            emojiContainer.appendChild(e);
+            setTimeout(() => e.remove(), 5000);
+        }
+
+        setInterval(spawnEmoji, 300);
+
+        // 2. 5 Minute Content Loop
+        let step = 0;
+        let totalTime = 300; // 5 minutes in seconds
+        let elapsed = 0;
+
+        function updateContent() {
+            if (elapsed < totalTime) {
+                const current = sequences[step % sequences.length];
+                dynamicText.innerText = current.t;
+                iconDisplay.innerText = current.i;
+                
+                step++;
+                elapsed += 10; 
+                
+                // Progress bar update
+                const percent = (elapsed / totalTime) * 100;
+                progress.style.width = percent + '%';
+                
+                let mins = Math.floor(elapsed / 60);
+                let secs = elapsed % 60;
+                timerDisplay.innerText = `Party Progress: ${mins}:${secs < 10 ? '0' : ''}${secs} / 5:00`;
+                
+                setTimeout(updateContent, 10000); // 10 seconds per slide
+            } else {
+                dynamicText.innerHTML = "🎂 HAPPIEST BIRTHDAY! 🎂<br><span style='font-size:1rem;'>Mission Successful. You are Awesome!</span>";
+                iconDisplay.innerText = "🥳";
+                progress.style.background = "#00ff00";
+            }
+        }
+
+        updateContent();
+    </script>
+</body>
+</html>
